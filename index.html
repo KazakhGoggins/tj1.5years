@@ -295,14 +295,8 @@
         }
 
         /* ─────────────────────────
-           STATS
+           SHARED SECTION LABELS
         ───────────────────────── */
-        .stats-section {
-            padding: 6rem 2rem;
-            max-width: 880px;
-            margin: 0 auto;
-        }
-
         .section-eyebrow {
             font-size: 0.64rem;
             font-weight: 400;
@@ -323,49 +317,152 @@
             margin-bottom: 3rem;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 1.25rem;
+        /* ─────────────────────────
+           PHOTOS
+        ───────────────────────── */
+        .photos-section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2rem 1.5rem;
+        .masonry {
+            columns: 3;
+            column-gap: 10px;
+        }
+
+        @media (max-width: 720px) { .masonry { columns: 2; } }
+        @media (max-width: 420px) { .masonry { columns: 1; } }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            display: block;
+        }
+
+        .masonry-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.35s ease;
+        }
+
+        .masonry-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .masonry-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(45, 30, 38, 0);
+            transition: background 0.25s ease;
+            pointer-events: none;
+        }
+
+        .masonry-item:hover::after {
+            background: rgba(45, 30, 38, 0.10);
+        }
+
+        /* ── Lightbox ── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 6, 10, 0.93);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 200;
             display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            box-shadow: 0 2px 14px var(--shadow);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
         }
 
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 22px var(--shadow-deep);
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: all;
         }
 
-        .stat-icon {
+        .lb-img-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb-img-wrap img {
+            max-width: min(92vw, 960px);
+            max-height: 90dvh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            display: block;
+            transition: opacity 0.15s ease;
+        }
+
+        .lb-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            transition: color 0.15s ease;
+            z-index: 201;
+        }
+
+        .lb-close:hover { color: #fff; }
+
+        .lb-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
             font-size: 1.3rem;
-            line-height: 1;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+            z-index: 201;
         }
 
-        .stat-num {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 2.5rem;
-            color: var(--rose);
-            line-height: 1;
-            font-variant-numeric: tabular-nums;
+        .lb-arrow:hover {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
         }
 
-        .stat-label {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.02rem;
-            color: var(--text-mid);
-            line-height: 1.4;
+        .lb-prev { left: 1.25rem; }
+        .lb-next { right: 1.25rem; }
+
+        .lb-counter {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.35);
+            z-index: 201;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        @media (max-width: 600px) {
+            .lb-arrow { display: none; }
         }
 
         /* ─────────────────────────
@@ -610,33 +707,50 @@
             </div>
         </div>
 
-        <!-- ── Stats ── -->
-        <section class="stats-section" aria-label="Milestones">
-            <p class="section-eyebrow reveal">The math of it</p>
-            <h2 class="section-title reveal">What 1.5 years actually looks like</h2>
-            <div class="stats-grid">
-                <div class="stat-card reveal">
-                    <span class="stat-icon" aria-hidden="true">🌅</span>
-                    <span class="stat-num" id="s-days">—</span>
-                    <span class="stat-label">mornings knowing you're mine</span>
-                </div>
-                <div class="stat-card reveal">
-                    <span class="stat-icon" aria-hidden="true">🌙</span>
-                    <span class="stat-num" id="s-nights">—</span>
-                    <span class="stat-label">nights the world felt warmer</span>
-                </div>
-                <div class="stat-card reveal">
-                    <span class="stat-icon" aria-hidden="true">📅</span>
-                    <span class="stat-num" id="s-weeks">—</span>
-                    <span class="stat-label">weeks of choosing each other</span>
-                </div>
-                <div class="stat-card reveal">
-                    <span class="stat-icon" aria-hidden="true">✨</span>
-                    <span class="stat-num" id="s-months">—</span>
-                    <span class="stat-label">months of falling more in love</span>
-                </div>
+        <!-- ── Photos ── -->
+        <section class="photos-section" aria-label="Our moments">
+            <p class="section-eyebrow reveal">Our moments</p>
+            <h2 class="section-title reveal">1.5 years of us</h2>
+            <div class="masonry" id="masonry">
+                <button class="masonry-item reveal" data-idx="0"><img src="photos/IMG_7849%201.jpg"                                            alt="Tamir and Jami" loading="eager"></button>
+                <button class="masonry-item reveal" data-idx="1"><img src="photos/IMG_5322%201.jpg"                                            alt="Tamir and Jami" loading="eager"></button>
+                <button class="masonry-item reveal" data-idx="2"><img src="photos/IMG_0071%201.JPG"                                            alt="Tamir and Jami" loading="eager"></button>
+                <button class="masonry-item reveal" data-idx="3"><img src="photos/IMG_8477%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="4"><img src="photos/IMG_8519%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="5"><img src="photos/IMG_7965%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="6"><img src="photos/IMG_8027%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="7"><img src="photos/IMG_5371%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="8"><img src="photos/IMG_7993%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="9"><img src="photos/IMG_8318%201.jpg"                                            alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="10"><img src="photos/IMG_5648%201.jpg"                                           alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="11"><img src="photos/IMG_8355%201.PNG"                                           alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="12"><img src="photos/IMG_8497%201.jpg"                                           alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="13"><img src="photos/IMG_0514%201.jpg"                                           alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="14"><img src="photos/01adc0c2-457d-439c-beb6-4b98b79d44d6%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="15"><img src="photos/03fa5bf0-5656-42c9-88da-149812cf5a66%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="16"><img src="photos/1b8173e0-68d1-492c-97ac-0576a49d774f%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="17"><img src="photos/4512ae76-711d-497b-aaa8-27d4e4e13ee3%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="18"><img src="photos/4c720089-8e90-4e95-aaef-7fadf44a744c%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="19"><img src="photos/74d95602-78ef-4e85-923b-b341f486c8bd%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="20"><img src="photos/b6e293a4-6706-4a5d-aec1-e49d18af43f7%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="21"><img src="photos/c61abcf3-30ff-400f-8268-6af2d4a4b51c%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="22"><img src="photos/dd46ef68-cb38-4c9f-977c-d1bb6d30d6cf%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="23"><img src="photos/e297ee73-ca69-49b2-a6b0-e2449a101859%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="24"><img src="photos/ebfd0358-cfef-4ef8-bb47-6f5ccf4c7373%201.JPG"              alt="Tamir and Jami" loading="lazy"></button>
+                <button class="masonry-item reveal" data-idx="25"><img src="photos/f447b6f8-4279-4f35-a2cd-8d9bef939339%201.jpg"              alt="Tamir and Jami" loading="lazy"></button>
             </div>
         </section>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+            <button class="lb-close" id="lb-close" aria-label="Close">&#x2715;</button>
+            <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+            <div class="lb-img-wrap">
+                <img id="lb-img" src="" alt="Tamir and Jami">
+            </div>
+            <button class="lb-arrow lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
+            <span class="lb-counter" id="lb-counter"></span>
+        </div>
 
         <!-- ── Quote ── -->
         <section class="quote-section">
@@ -797,17 +911,6 @@
             document.getElementById('c-hours').textContent = pad2(h);
             document.getElementById('c-min').textContent   = pad2(m);
             document.getElementById('c-sec').textContent   = pad2(s);
-
-            document.getElementById('s-days').textContent   = d.toLocaleString();
-            document.getElementById('s-nights').textContent = d.toLocaleString();
-            document.getElementById('s-weeks').textContent  = Math.floor(d / 7).toLocaleString();
-
-            // Exact month count
-            const now = new Date();
-            let months = (now.getFullYear() - START.getFullYear()) * 12
-                       + (now.getMonth() - START.getMonth());
-            if (now.getDate() < START.getDate()) months--;
-            document.getElementById('s-months').textContent = months;
         }
 
         updateCounter();
@@ -824,6 +927,50 @@
             { threshold: 0.12 }
         );
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ── Lightbox ──
+        (function () {
+            const photos = Array.from(document.querySelectorAll('.masonry-item img')).map(img => img.src);
+            const lb      = document.getElementById('lightbox');
+            const lbImg   = document.getElementById('lb-img');
+            const lbCtr   = document.getElementById('lb-counter');
+            let current   = 0;
+
+            function open(idx) {
+                current = idx;
+                lbImg.style.opacity = '0';
+                lbImg.src = photos[current];
+                lbImg.onload = () => { lbImg.style.opacity = '1'; };
+                lbCtr.textContent = (current + 1) + ' / ' + photos.length;
+                lb.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function close() {
+                lb.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            function prev() { open((current - 1 + photos.length) % photos.length); }
+            function next() { open((current + 1) % photos.length); }
+
+            document.querySelectorAll('.masonry-item').forEach(btn => {
+                btn.addEventListener('click', () => open(parseInt(btn.dataset.idx, 10)));
+            });
+
+            document.getElementById('lb-close').addEventListener('click', close);
+            document.getElementById('lb-prev').addEventListener('click', prev);
+            document.getElementById('lb-next').addEventListener('click', next);
+
+            lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+            document.addEventListener('keydown', e => {
+                if (!lb.classList.contains('open')) return;
+                if (e.key === 'Escape')      close();
+                if (e.key === 'ArrowLeft')   prev();
+                if (e.key === 'ArrowRight')  next();
+            });
+        })();
     </script>
 
 </body>
